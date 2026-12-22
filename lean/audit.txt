@@ -1,0 +1,118 @@
+realTheorem : RealTheorem
+firstPowerTheorem : FirstPowerTheorem
+vectorTheorem : VectorTheorem ℝ
+vectorTheorem : VectorTheorem ℂ
+matrixTheorem : MatrixTheorem ℝ
+matrixTheorem : MatrixTheorem ℂ
+posSemidefTheorem : PosSemidefTheorem ℝ
+posSemidefTheorem : PosSemidefTheorem ℂ
+realTransitionTheorem : RealTransitionTheorem
+vectorTransitionTheorem : VectorTransitionTheorem ℝ
+vectorTransitionTheorem : VectorTransitionTheorem ℂ
+def FrameEnergy.basisEnergy : ℕ → ℕ → ℕ → ℝ :=
+fun d k m => ↑m * (↑k + 1) ^ 2 + (↑d - ↑m) * ↑k ^ 2
+def FrameEnergy.IsRepeatedBasis : {d N : ℕ} → ℕ → (Fin N → EuclideanSpace ℝ (Fin d)) → Prop :=
+fun {d N} k v =>
+  ∃ b f,
+    (∀ (i : Fin N), v i = b (f i) ∨ v i = -b (f i)) ∧ ∀ (a : Fin d), {i | f i = a}.card = k ∨ {i | f i = a}.card = k + 1
+def FrameEnergy.IsRepeatedBasisOver : (𝕜 : Type) →
+  [RCLike 𝕜] → {d N : ℕ} → ℕ → (Fin N → EuclideanSpace 𝕜 (Fin d)) → Prop :=
+fun 𝕜 [RCLike 𝕜] {d N} k v =>
+  ∃ b f c,
+    (∀ (i : Fin N), ‖c i‖ = 1 ∧ v i = c i • b (f i)) ∧
+      ∀ (a : Fin d), {i | f i = a}.card = k ∨ {i | f i = a}.card = k + 1
+def FrameEnergy.RealTheorem : Prop :=
+∀ (d k m N : ℕ),
+  m < d →
+    1 ≤ k →
+      N = k * d + m →
+        ∀ (p : ℝ),
+          0 < p →
+            p ≤ 2 * ↑k / (↑k + 1) →
+              (∀ (v : Fin N → EuclideanSpace ℝ (Fin d)),
+                  (∀ (i : Fin N), ‖v i‖ = 1) →
+                    basisEnergy d k m ≤ ∑ i, ∑ j, |inner ℝ (v i) (v j)| ^ p ∧
+                      (∑ i, ∑ j, |inner ℝ (v i) (v j)| ^ p = basisEnergy d k m ↔ IsRepeatedBasis k v)) ∧
+                ∃ v, (∀ (i : Fin N), ‖v i‖ = 1) ∧ ∑ i, ∑ j, |inner ℝ (v i) (v j)| ^ p = basisEnergy d k m
+def FrameEnergy.FirstPowerTheorem : Prop :=
+∀ (d N : ℕ),
+  0 < d →
+    d ≤ N →
+      ∀ (v : Fin N → EuclideanSpace ℝ (Fin d)),
+        (∀ (i : Fin N), ‖v i‖ = 1) → basisEnergy d (N / d) (N % d) ≤ ∑ i, ∑ j, |inner ℝ (v i) (v j)|
+def FrameEnergy.VectorTheorem : (𝕜 : Type) → [RCLike 𝕜] → Prop :=
+fun 𝕜 [RCLike 𝕜] =>
+  ∀ (d k m N : ℕ),
+    m < d →
+      1 ≤ k →
+        N = k * d + m →
+          ∀ (p : ℝ),
+            0 < p →
+              p ≤ 2 * ↑k / (↑k + 1) →
+                (∀ (v : Fin N → EuclideanSpace 𝕜 (Fin d)),
+                    (∀ (i : Fin N), ‖v i‖ = 1) →
+                      basisEnergy d k m ≤ ∑ i, ∑ j, ‖inner 𝕜 (v i) (v j)‖ ^ p ∧
+                        (∑ i, ∑ j, ‖inner 𝕜 (v i) (v j)‖ ^ p = basisEnergy d k m ↔ IsRepeatedBasisOver 𝕜 k v)) ∧
+                  ∃ v, (∀ (i : Fin N), ‖v i‖ = 1) ∧ ∑ i, ∑ j, ‖inner 𝕜 (v i) (v j)‖ ^ p = basisEnergy d k m
+def FrameEnergy.MatrixTheorem : (𝕜 : Type) → [RCLike 𝕜] → Prop :=
+fun 𝕜 [RCLike 𝕜] =>
+  ∀ (d k m N : ℕ),
+    m < d →
+      1 ≤ k →
+        N = k * d + m →
+          ∀ (p : ℝ),
+            0 < p →
+              p ≤ 2 * ↑k / (↑k + 1) →
+                ∀ (A : Matrix (Fin N) (Fin N) 𝕜),
+                  (∀ (i : Fin N), A i i = 1) →
+                    (∀ (i j : Fin N), ‖A i j‖ ≤ 1) → A.rank ≤ d → basisEnergy d k m ≤ ∑ i, ∑ j, ‖A i j‖ ^ p
+def FrameEnergy.PosSemidefTheorem : (𝕜 : Type) → [RCLike 𝕜] → Prop :=
+fun 𝕜 [RCLike 𝕜] =>
+  ∀ (d k m N : ℕ),
+    m < d →
+      1 ≤ k →
+        N = k * d + m →
+          ∀ (p : ℝ),
+            0 < p →
+              p ≤ 2 * ↑k / (↑k + 1) →
+                ∀ (A : Matrix (Fin N) (Fin N) 𝕜),
+                  A.PosSemidef → (∀ (i : Fin N), A i i = 1) → A.rank ≤ d → basisEnergy d k m ≤ ∑ i, ∑ j, ‖A i j‖ ^ p
+def FrameEnergy.RepeatedBasesMinimize : ℕ → ℕ → ℕ → ℝ → Prop :=
+fun d N k p =>
+  ∀ (w : Fin N → EuclideanSpace ℝ (Fin d)),
+    IsRepeatedBasis k w →
+      ∀ (v : Fin N → EuclideanSpace ℝ (Fin d)),
+        (∀ (i : Fin N), ‖v i‖ = 1) → ∑ i, ∑ j, |inner ℝ (w i) (w j)| ^ p ≤ ∑ i, ∑ j, |inner ℝ (v i) (v j)| ^ p
+def FrameEnergy.RealTransitionTheorem : Prop :=
+∀ (d k m N : ℕ),
+  0 < m →
+    m < d →
+      1 ≤ k →
+        N = k * d + m →
+          ∃ p₀,
+            2 * ↑k / (↑k + 1) ≤ p₀ ∧
+              p₀ < 2 ∧ (∃ w, IsRepeatedBasis k w) ∧ ∀ (p : ℝ), 0 < p → (RepeatedBasesMinimize d N k p ↔ p ≤ p₀)
+def FrameEnergy.RepeatedBasesMinimizeOver : (𝕜 : Type) → [RCLike 𝕜] → ℕ → ℕ → ℕ → ℝ → Prop :=
+fun 𝕜 [RCLike 𝕜] d N k p =>
+  ∀ (w : Fin N → EuclideanSpace 𝕜 (Fin d)),
+    IsRepeatedBasisOver 𝕜 k w →
+      ∀ (v : Fin N → EuclideanSpace 𝕜 (Fin d)),
+        (∀ (i : Fin N), ‖v i‖ = 1) → ∑ i, ∑ j, ‖inner 𝕜 (w i) (w j)‖ ^ p ≤ ∑ i, ∑ j, ‖inner 𝕜 (v i) (v j)‖ ^ p
+def FrameEnergy.VectorTransitionTheorem : (𝕜 : Type) → [RCLike 𝕜] → Prop :=
+fun 𝕜 [RCLike 𝕜] =>
+  ∀ (d k m N : ℕ),
+    0 < m →
+      m < d →
+        1 ≤ k →
+          N = k * d + m →
+            ∃ p₀,
+              2 * ↑k / (↑k + 1) ≤ p₀ ∧
+                p₀ < 2 ∧
+                  (∃ w, IsRepeatedBasisOver 𝕜 k w) ∧ ∀ (p : ℝ), 0 < p → (RepeatedBasesMinimizeOver 𝕜 d N k p ↔ p ≤ p₀)
+'FrameEnergy.realTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameEnergy.firstPowerTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameEnergy.vectorTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameEnergy.matrixTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameEnergy.posSemidefTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameEnergy.realTransitionTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameEnergy.vectorTransitionTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]

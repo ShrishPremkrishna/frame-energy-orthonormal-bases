@@ -1,0 +1,219 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,hmargin=1.05in,vmargin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amssymb,tikz}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Repeated orthonormal bases minimize p-frame energies},pdfauthor={Shrish Premkrishna}}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\abs}[1]{|#1|}
+\newcommand{\norm}[1]{\|#1\|}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\renewcommand{\labelenumi}{(\roman{enumi})}
+
+\title{Repeated orthonormal bases minimize $p$-frame energies}
+\author{Shrish Premkrishna}
+\date{December 22, 2026}
+\subjclass[2020]{Primary 52C35; Secondary 42C15, 51K99, 15A45}
+\keywords{Frame potential, $p$-frame energy, orthonormal basis, energy minimization}
+\thanks{Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International}.}
+
+\begin{document}
+\begin{abstract}
+How should one place $N$ unit vectors in $\R^d$ or $\C^d$ so that $\sum_{i,j}\abs{\ip{x_i}{x_j}}^p$ is as small as possible? For $p=1$ it has been conjectured that one should repeat the vectors of an orthonormal basis as evenly as possible. We prove this for all $N\ge d$. More generally, we show it for $N=kd+m$ with $0\le m<d$ and all $0<p\le2k/(k+1)$, and that there are no other minimizers.
+This proves part of a conjecture of Park, and of Glazyrin and Park, who predicted that the range of $p$ tends to $(0,2)$ as $k\to\infty$. The proof is elementary and takes one page. It has been formally verified in Lean.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $x_1,\dots,x_N$ be unit vectors in $\R^d$ or $\C^d$. For $p>0$ their \emph{$p$-frame energy} is
+\[
+ E_p(x_1,\dots,x_N)=\sum_{i,j=1}^N\abs{\ip{x_i}{x_j}}^p .
+\]
+It measures how far the vectors are from being pairwise orthogonal. The $N$ terms with $i=j$ are $1$, and they are often left out. If $N\le d$, then the minimum is $N$, for orthonormal vectors. If $N>d$, then the vectors cannot all be orthogonal. One possibility is to take an orthonormal basis and to use its vectors several times. Another one is to spread the vectors evenly in space. For $p=2$ and $N\ge d$ the minimum is $N^2/d$, and it is attained by all unit-norm tight frames, by a theorem of Benedetto and Fickus~\cite{BF}.
+If $N$ is not a multiple of $d$, then repeated bases are not among them.
+
+For smaller $p$ it is an advantage if many inner products are zero, even if some others are~$1$. For $p=1$ it was asked on MathOverflow~\cite{MO} in 2017 whether a repeated orthonormal basis is always optimal. Glazyrin and Park~\cite{GP} discuss this as a conjecture, with reference to that question. We show that it is true.
+
+\begin{theorem}\label{thm:main}
+Let $N=kd+m$ with integers $k\ge1$ and $0\le m<d$, and let $0<p\le\frac{2k}{k+1}$. For all unit vectors $x_1,\dots,x_N$ in $\R^d$ or $\C^d$ we have
+\begin{equation}\label{eq:main}
+ \sum_{i,j=1}^N\abs{\ip{x_i}{x_j}}^p\ge m(k+1)^2+(d-m)k^2 .
+\end{equation}
+Equality holds if and only if, up to factors of absolute value one, the vectors are those of an orthonormal basis, with $m$ of them taken $k+1$ times and the other $d-m$ taken $k$ times.
+\end{theorem}
+
+In particular this holds for $p\le1$ and all $N\ge d$. We call the minimizers in the theorem \emph{evenly repeated bases}.
+
+Park~\cite[Conjecture~III.1]{Park}, and then Glazyrin and Park~\cite[Conjecture~5.1]{GP}, predicted more. For $0<m<d$ there should be a number $p_0=p_0(k)$ that does not depend on $d$ and $m$, such that evenly repeated bases are optimal for $p<p_0$ and not for $p>p_0$, and $p_0(k)$ should tend to~$2$ as $k\to\infty$. Glazyrin and Park remarked that it would be interesting to have an elementary argument for the last statement even for $d=2$. In the plane such an argument is known since December~10, 2026, see below. Theorem~\ref{thm:main} gives one for all~$d$.
+
+\begin{corollary}\label{cor:transition}
+Let $N=kd+m$ with $k\ge1$ and $0<m<d$. Over $\R$ and over $\C$ there is a number $p_0=p_0(d,k,m)$ with
+\[
+ \frac{2k}{k+1}\le p_0<2,
+\]
+such that evenly repeated bases minimize $E_p$ if $0<p\le p_0$, and do not minimize it if $p>p_0$.
+\end{corollary}
+
+\begin{proof}
+We have $\abs{\ip{x_i}{x_j}}\le1$. So $E_p(x_1,\dots,x_N)$ does not increase if $p$ grows, while the energy of an evenly repeated basis does not depend on~$p$. If this value is the minimum for some $p$, then it is the minimum for all smaller $p$. By continuity the set of these $p$ is closed in $(0,\infty)$. It contains $\frac{2k}{k+1}$ by the theorem. It does not contain $2$, because
+\[
+ \frac{N^2}d=k^2d+2km+\frac{m^2}d<k^2d+(2k+1)m=m(k+1)^2+(d-m)k^2 . \qedhere
+\]
+\end{proof}
+
+So $p_0(d,k,m)\to2$ as $k\to\infty$, uniformly in $d$ and $m$. We do not determine $p_0$, and we do not show that it is independent of $d$ and~$m$, or that it is the same over $\R$ and~$\C$.
+
+\subsection*{What was known}
+If $d$ divides $N$, then the theorem holds for all $0<p<2$. This is due to Ehler and Okoudjou~\cite{EO} for real vectors. It follows from the case $p=2$, because $s^p\ge s^2$ for $0\le s\le1$. The difficulty is in the other $N$. The following cases of~\eqref{eq:main} with $0<m<d$ were known.
+\begin{itemize}
+\item \emph{$k=1$.} For $d<N<2d$ and $p=1$ the theorem is due to Glazyrin and Park~\cite{GP}, who also prove it for $p\le2\log\frac{2m+1}{2m}/\log\frac{m+1}m$. See also Park~\cite{Park}. These ranges are larger than ours, which is $p\le1$ for $k=1$. For $N=d+1$ Xu and Xu~\cite{XX} found all minimizers for all $0<p<2$, as conjectured by Chen, Gonzales, Goodman, Kang and Okoudjou~\cite{CGGKO}. There $p_0=\log3/\log2=1.58\dots$.
+\item \emph{$d=2$.} For $p=1$ and all $N$ the bound was proved by F.~Petrov in an answer to~\cite{MO}. Glazyrin and Park~\cite{GP} prove the bound for all $N$ and $p\le1.3$, and Ben-Av, Chen, Goldberger, Kang and Okoudjou~\cite[Theorem~1.1]{BCGKO} prove it for odd $N$ and $p\le\log3/\log2$. This range is larger than ours for $k\le3$ and smaller for $k\ge4$. They also conjecture that the largest possible range increases with $k$ and tends to $(0,2)$. The limit was proved by the GitHub user mikkolaaks0~\cite{Mik}, in Lean, who shows that evenly repeated bases are optimal for $N=2k+1$ and $p<2-\frac8N$. Our bound is $\frac{2k}{k+1}=2-\frac4{N+1}$ in this case.
+\item \emph{$d=3$.} For $p\le1$ the case $N\le6$ follows from work of Fejes T\'oth~\cite{FT}, and for $N=7$ from a recent paper of Ben-Av, Chen, Goldberger and Okoudjou~\cite{BCGO}.
+\end{itemize}
+Fejes T\'oth considered another problem. He conjectured that the sum of the angles between $N$ lines in $\R^3$ is largest if the lines are distributed evenly among three orthogonal ones. The same is conjectured in $\R^d$. Since $\arccos t\ge\frac\pi2(1-t)$ for $0\le t\le1$, this would imply~\eqref{eq:main} for real vectors and $p\le1$, as noted in~\cite{GP}. It is a stronger statement, and we do not prove anything about it.
+
+Our proof has two steps. The first one is an inequality for the numbers $t_i=\sum_j\abs{\ip{x_i}{x_j}}^2$, namely $\sum_i1/t_i\le d$. It is contained in the proof of a lemma of Glazyrin and Park~\cite[Lemma~2.2 in the arXiv version]{GP}, whose method goes back to Bukh and Cox~\cite{BC}. The second step estimates the contribution of a single vector $x_i$ to the energy in terms of~$t_i$. For $k=1$ and $p=1$ this is also in~\cite[proof of Theorem~3.1]{GP}. For $k\ge2$ it is new. It uses that no inner product exceeds~$1$, and this is where the integers $k$ and $k+1$ come in.
+
+\section{Proof of the theorem}
+
+Let $x_1,\dots,x_N$ be unit vectors in $\R^d$ or $\C^d$, and put
+\[
+ t_i=\sum_{j=1}^N\abs{\ip{x_i}{x_j}}^2 .
+\]
+
+\begin{lemma}\label{lem:frame}
+We have $\sum_{i=1}^N\frac1{t_i}\le d$. If equality holds, then the vectors span the whole space.
+\end{lemma}
+
+\begin{proof}
+Let $W$ be the span of the vectors, and let $S=\sum_jx_jx_j^*$ be their frame operator. It is positive definite on $W$, and $t_i=\ip{Sx_i}{x_i}$. By the inequality of Cauchy and Schwarz,
+\[
+ 1=\ip{S^{1/2}x_i}{S^{-1/2}x_i}^2\le\ip{Sx_i}{x_i}\ip{S^{-1}x_i}{x_i}=t_i\ip{S^{-1}x_i}{x_i},
+\]
+where $S^{-1}$ is the inverse on $W$. Therefore $\sum_i1/t_i\le\sum_i\ip{S^{-1}x_i}{x_i}=\tr(S^{-1}S)=\dim W\le d$.
+\end{proof}
+
+The next lemma is about the numbers $\abs{\ip{x_i}{x_j}}^2$ for a fixed $i$. See Figure~\ref{fig:row}.
+
+\begin{lemma}\label{lem:row}
+Let $k\ge1$ be an integer and $0<p\le\frac{2k}{k+1}$. Let $s_1,\dots,s_N\in[0,1]$, and suppose that $t=s_1+\dots+s_N\ge1$. Then
+\begin{equation}\label{eq:row}
+ \sum_{j=1}^Ns_j^{p/2}\ge2k+1-\frac{k(k+1)}t .
+\end{equation}
+Equality holds if and only if $t\in\{k,k+1\}$ and all $s_j$ are $0$ or $1$.
+\end{lemma}
+
+\begin{proof}
+Since $p<2$, we have $s^{p/2}\ge s$ for $s\in[0,1]$, with equality only for $s\in\{0,1\}$. So the left side of~\eqref{eq:row} is at least~$t$. The number $t$ is at least the right side if and only if $(t-k)(t-k-1)\ge0$. This proves the lemma if $t\le k$ or $t\ge k+1$, including the case of equality.
+
+Now let $t=k+u$ with $0<u<1$. The left side of~\eqref{eq:row} is a concave function of $(s_1,\dots,s_N)$. Its minimum over all points of $[0,1]^N$ with sum $t$ is attained at a vertex of this polytope. There all but at most one of the $s_j$ are $0$ or $1$. So $k$ of them are $1$, one is $u$, and the others are zero. As $\frac p2\le\frac k{k+1}$, we get
+\[
+ \sum_{j=1}^Ns_j^{p/2}\ge k+u^{p/2}\ge k+u^{k/(k+1)}>k+\frac{(k+1)u}{k+u}=2k+1-\frac{k(k+1)}{k+u} .
+\]
+For the strict inequality divide by $u^{k/(k+1)}$. It becomes $u^{1/(k+1)}<\frac{k+u}{k+1}$, which is the inequality between the geometric and the arithmetic mean of $k$ numbers $1$ and the number~$u$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=2.7cm,y=1.05cm]
+ \draw[->] (1.42,.6)--(4.2,.6) node[right] {$t$};
+ \draw[->] (1.42,.6)--(1.42,4.35);
+ \foreach \t in {2,3,4} {\draw (\t,.6)--++(0,-.07) node[below,font=\footnotesize] {$\t$}; \draw (1.42,\t)--++(-.03,0) node[left,font=\footnotesize] {$\t$};}
+ \draw (1.42,1)--++(-.03,0) node[left,font=\footnotesize] {$1$};
+ \begin{scope}[line width=.9pt]
+  \draw plot[domain=1.5:2,samples=40] (\x,{1+(\x-1)^(2/3)});
+  \draw plot[domain=0:1,samples=60] ({2+\x^3},{2+\x^2});
+  \draw plot[domain=0:1,samples=60] ({3+\x^3},{3+\x^2});
+ \end{scope}
+ \draw[gray,densely dashed] plot[domain=1.5:4,samples=60] (\x,{5-6/\x});
+ \fill (2,2) circle[radius=1.5pt] (3,3) circle[radius=1.5pt];
+ \node[font=\footnotesize,anchor=south east] at (2.62,2.78) {least cost};
+ \node[font=\footnotesize,anchor=north west] at (3.45,3.2) {$5-\frac6t$};
+\end{tikzpicture}
+\caption{Lemma~\ref{lem:row} for $k=2$ and $p=\frac43$. The solid curve is the smallest value of $\sum s_j^{p/2}$ for given $t$, which is $\lfloor t\rfloor+(t-\lfloor t\rfloor)^{p/2}$. The dashed curve is the right side of~\eqref{eq:row}. They meet at $t=k$ and $t=k+1$.}
+\label{fig:row}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For every $i$ apply Lemma~\ref{lem:row} to the numbers $s_j=\abs{\ip{x_i}{x_j}}^2$. They are in $[0,1]$, and their sum $t_i$ is at least $\abs{\ip{x_i}{x_i}}^2=1$. Adding the inequalities for all $i$ and using Lemma~\ref{lem:frame} we get
+\[
+ E_p(x_1,\dots,x_N)\ge(2k+1)N-k(k+1)\sum_{i=1}^N\frac1{t_i}\ge(2k+1)N-k(k+1)d .
+\]
+For $N=kd+m$ the right side is $k^2d+(2k+1)m=m(k+1)^2+(d-m)k^2$.
+
+Suppose that equality holds. By Lemma~\ref{lem:row} all inner products have absolute value $0$ or $1$. So any two of the vectors are orthogonal, or they agree up to a factor of absolute value one. Hence they are multiples of the vectors of an orthonormal system, and $t_i$ is the number of vectors that are multiples of~$x_i$. It is $k$ or $k+1$. By Lemma~\ref{lem:frame} the system is an orthonormal basis. As $N=kd+m$ and $m<d$, exactly $m$ of its vectors are taken $k+1$ times and the others $k$ times. Conversely,
+such vectors have the energy $m(k+1)^2+(d-m)k^2$.
+\end{proof}
+
+\section{Remarks}\label{sec:remarks}
+
+\subsection*{Matrices}
+The bound also holds for matrices that are not Gram matrices. For $k=1$ this is due to Glazyrin and Park~\cite{GP}, who do not need the condition $\abs{A_{ij}}\le1$.
+
+\begin{theorem}\label{thm:matrix}
+Let $N$, $d$, $k$, $m$ and $p$ be as in Theorem~\ref{thm:main}, and let $A$ be a real or complex $N\times N$ matrix of rank at most $d$ with $A_{ii}=1$ and $\abs{A_{ij}}\le1$ for all $i,j$. Then
+\[
+ \sum_{i,j=1}^N\abs{A_{ij}}^p\ge m(k+1)^2+(d-m)k^2 .
+\]
+\end{theorem}
+
+\begin{proof}
+Let $a_1,\dots,a_N$ be the columns of $A$ and $t_i=\norm{a_i}^2$. Let $P$ be the orthogonal projection onto the space that they span, and let $e_i$ be the standard unit vectors. Then $1=A_{ii}=\ip{a_i}{e_i}=\ip{a_i}{Pe_i}$, and hence $1\le t_i\norm{Pe_i}^2$. So $\sum_i1/t_i\le\sum_i\norm{Pe_i}^2=\tr P=\rank A\le d$. This replaces Lemma~\ref{lem:frame}, and the rest of the proof is the same.
+\end{proof}
+
+The condition $\abs{A_{ij}}\le1$ is satisfied if $A$ is positive semidefinite with ones on the diagonal. The proofs of Theorems~\ref{thm:main} and~\ref{thm:matrix} also work for quaternions.
+
+\subsection*{The range of $p$}
+The exponent $\frac{2k}{k+1}$ is the limit of Lemma~\ref{lem:row}, which is false for larger~$p$. Compare the slopes of $k+u^{p/2}$ and $k+\frac{(k+1)u}{k+u}$ at $u=1$, which are $\frac p2$ and $\frac k{k+1}$. For fixed $m$ the numbers $t_i$ can give more. For $k=1$ Glazyrin and Park obtain an exponent larger than $1$ in this way. And this is not the end of the range in Theorem~\ref{thm:main}. For instance $p_0(d,1,1)=\log3/\log2$ by~\cite{XX}.
+
+There is a simple upper bound. Suppose that $2k+1$ vectors in a plane have a smaller energy than an evenly repeated basis of the plane. For $0<m<d$ add to them an evenly repeated basis of the orthogonal complement, with $k(d-2)+m-1$ vectors. This gives $N=kd+m$ vectors in dimension $d$ with a smaller energy than an evenly repeated basis. Hence $p_0(d,k,m)\le p_0(2,k,1)$, and the conjecture says that equality holds. For $k=2$ the numerical experiments in~\cite[Conjecture~3.4]{BCGKO} suggest $p_0(2,2,1)=1.7776\dots$. We have searched numerically for better configurations with $k=2$, $d\le4$ and
+$N\le11$. In all cases that we tried, evenly repeated bases were optimal at $p=1.775$ and not at $p=1.785$. This agrees with the conjecture, but it is no proof.
+
+\section{Formal verification}\label{sec:lean}
+
+Theorems~\ref{thm:main} and~\ref{thm:matrix} and Corollary~\ref{cor:transition} have been checked in Lean~4~\cite{Lean} with the library mathlib~\cite{mathlib}. The source is distributed with this paper. The statements and all definitions behind them are in the files \texttt{Statement.lean} and \texttt{TransitionStatement.lean}, which contain no proofs. The theorems are
+\begin{center}
+\begin{tabular}{ll}
+Theorem~\ref{thm:main}, for real vectors & \texttt{realTheorem}\\
+Theorem~\ref{thm:main}, for real or complex vectors & \texttt{vectorTheorem}\\
+The bound~\eqref{eq:main} for $p=1$, all $N\ge d$ and real vectors & \texttt{firstPowerTheorem}\\
+Corollary~\ref{cor:transition}, for real vectors & \texttt{realTransitionTheorem}\\
+Corollary~\ref{cor:transition}, for real or complex vectors & \texttt{vectorTransitionTheorem}\\
+Theorem~\ref{thm:matrix} & \texttt{matrixTheorem}\\
+Theorem~\ref{thm:matrix} for positive semidefinite matrices & \texttt{posSemidefTheorem}
+\end{tabular}
+\end{center}
+The proofs use the three standard axioms of Lean (\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}), and no result from the literature is assumed. The remarks in Section~\ref{sec:remarks} on quaternions and on the range of $p$ are not formalized.
+
+\section*{Note on AI assistance}
+AI systems (OpenAI Codex and Anthropic Claude) found the proofs, wrote the Lean formalization, searched the literature and wrote this paper. No person has checked the arguments. The literature search, on 22 December 2026, was not exhaustive.
+
+\begin{thebibliography}{99}
+\bibitem{BCGO} R. Ben-Av, X. Chen, A. Goldberger and K. A. Okoudjou, Fejes T\'oth's angle-sum conjecture for at most seven lines in $\R^3$, with an application to $p$-frame potentials, \href{https://arxiv.org/abs/2612.31643}{arXiv:2612.31643} (2026).
+\bibitem{BCGKO} R. Ben-Av, X. Chen, A. Goldberger, S. Kang and K. A. Okoudjou, Phase transitions for the minimizers of the $p$-frame potentials in $\R^2$, \emph{SIAM J. Discrete Math.} 38 (2024), 2243--2259.
+\bibitem{BF} J. J. Benedetto and M. Fickus, Finite normalized tight frames, \emph{Adv. Comput. Math.} 18 (2003), 357--385.
+\bibitem{BC} B. Bukh and C. Cox, Nearly orthogonal vectors and small antipodal spherical codes, \emph{Israel J. Math.} 238 (2020), 359--388.
+\bibitem{CGGKO} X. Chen, V. Gonzales, E. Goodman, S. Kang and K. A. Okoudjou, Universal optimal configurations for the $p$-frame potentials, \emph{Adv. Comput. Math.} 46 (2020), Paper No. 4, \href{https://arxiv.org/abs/1902.03505}{arXiv:1902.03505}.
+\bibitem{EO} M. Ehler and K. A. Okoudjou, Minimization of the probabilistic $p$-frame potential, \emph{J. Statist. Plann. Inference} 142 (2012), 645--659, \href{https://arxiv.org/abs/1101.0140}{arXiv:1101.0140}.
+\bibitem{FT} L. Fejes T\'oth, \"Uber eine Punktverteilung auf der Kugel, \emph{Acta Math. Acad. Sci. Hungar.} 10 (1959), 13--19.
+\bibitem{GP} A. Glazyrin and J. Park, Repeated minimizers of $p$-frame energies, \emph{SIAM J. Discrete Math.} 34 (2020), 2411--2423, \href{https://arxiv.org/abs/1901.06096}{arXiv:1901.06096}.
+\bibitem{MO} MathOverflow, The minimum of a sum of absolute values of inner products in $\R^d$, question 272692 (2017), \url{https://mathoverflow.net/q/272692}.
+\bibitem{mathlib} The mathlib Community, The Lean mathematical library, in \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, ACM, 2020, 367--381.
+\bibitem{Lean} L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming language, in \emph{Automated Deduction -- CADE 28}, Lecture Notes in Comput. Sci. 12699, Springer, 2021, 625--635.
+\bibitem{Mik} mikkolaaks0, \emph{arxiv-2212.04444.R1.H2}, Lean proof of 10 December 2026 in the GitHub repository \emph{lefttosolve2/open-math-agents}, \href{https://github.com/lefttosolve2/open-math-agents/pull/247596}{pull request 247596}, theorem \texttt{transition\_bounds}.
+\bibitem{Park} J. Park, Frame potentials and orthogonal vectors, \href{https://arxiv.org/abs/1902.09443}{arXiv:1902.09443} (2019).
+\bibitem{XX} Z. Xu and Z. Xu, The minimizers of the $p$-frame potential, \emph{Appl. Comput. Harmon. Anal.} 52 (2021), 366--379, \href{https://arxiv.org/abs/1907.10861}{arXiv:1907.10861}.
+\end{thebibliography}
+\end{document}
