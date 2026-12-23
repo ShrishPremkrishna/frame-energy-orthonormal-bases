@@ -30,8 +30,8 @@
 
 \begin{document}
 \begin{abstract}
-How should one place $N$ unit vectors in $\R^d$ or $\C^d$ so that $\sum_{i,j}\abs{\ip{x_i}{x_j}}^p$ is as small as possible? For $p=1$ it has been conjectured that one should repeat the vectors of an orthonormal basis as evenly as possible. We prove this for all $N\ge d$. More generally, we show it for $N=kd+m$ with $0\le m<d$ and all $0<p\le2k/(k+1)$, and that there are no other minimizers.
-This proves part of a conjecture of Park, and of Glazyrin and Park, who predicted that the range of $p$ tends to $(0,2)$ as $k\to\infty$. The proof is elementary and takes one page. It has been formally verified in Lean.
+How should one place $N$ unit vectors in $\R^d$ or $\C^d$ so that $\sum_{i,j}\abs{\ip{x_i}{x_j}}^p$ is as small as possible? For $p=1$ it has been conjectured that one should repeat the vectors of an orthonormal basis as evenly as possible. This is true for all $N\ge d$. More generally, it holds for $N=kd+m$ with $0\le m<d$ and all $0<p\le2k/(k+1)$, and there are no other minimizers.
+This is part of a conjecture of Park, and of Glazyrin and Park, who predicted that the range of $p$ tends to $(0,2)$ as $k\to\infty$. The theorem was first proved by V\'azquez Velasco in a note of December~12, 2026, by essentially the same argument. We give the proof, which is elementary and takes one page, and a formal verification in Lean.
 \end{abstract}
 \maketitle
 
@@ -44,9 +44,9 @@ Let $x_1,\dots,x_N$ be unit vectors in $\R^d$ or $\C^d$. For $p>0$ their \emph{$
 It measures how far the vectors are from being pairwise orthogonal. The $N$ terms with $i=j$ are $1$, and they are often left out. If $N\le d$, then the minimum is $N$, for orthonormal vectors. If $N>d$, then the vectors cannot all be orthogonal. One possibility is to take an orthonormal basis and to use its vectors several times. Another one is to spread the vectors evenly in space. For $p=2$ and $N\ge d$ the minimum is $N^2/d$, and it is attained by all unit-norm tight frames, by a theorem of Benedetto and Fickus~\cite{BF}.
 If $N$ is not a multiple of $d$, then repeated bases are not among them.
 
-For smaller $p$ it is an advantage if many inner products are zero, even if some others are~$1$. For $p=1$ it was asked on MathOverflow~\cite{MO} in 2017 whether a repeated orthonormal basis is always optimal. Glazyrin and Park~\cite{GP} discuss this as a conjecture, with reference to that question. We show that it is true.
+For smaller $p$ it is an advantage if many inner products are zero, even if some others are~$1$. For $p=1$ it was asked on MathOverflow~\cite{MO} in 2017 whether a repeated orthonormal basis is always optimal. Glazyrin and Park~\cite{GP} discuss this as a conjecture, with reference to that question. It is true, by the following theorem. The theorem is due to V\'azquez Velasco~\cite{VV}, who posted it on December~12, 2026, with the cases of equality and also for matrices. The proof below is essentially the same. We found that note only after the first versions of this paper were public. What we add is a formal proof.
 
-\begin{theorem}\label{thm:main}
+\begin{theorem}[V\'azquez Velasco~\cite{VV}]\label{thm:main}
 Let $N=kd+m$ with integers $k\ge1$ and $0\le m<d$, and let $0<p\le\frac{2k}{k+1}$. For all unit vectors $x_1,\dots,x_N$ in $\R^d$ or $\C^d$ we have
 \begin{equation}\label{eq:main}
  \sum_{i,j=1}^N\abs{\ip{x_i}{x_j}}^p\ge m(k+1)^2+(d-m)k^2 .
@@ -56,7 +56,7 @@ Equality holds if and only if, up to factors of absolute value one, the vectors 
 
 In particular this holds for $p\le1$ and all $N\ge d$. We call the minimizers in the theorem \emph{evenly repeated bases}.
 
-Park~\cite[Conjecture~III.1]{Park}, and then Glazyrin and Park~\cite[Conjecture~5.1]{GP}, predicted more. For $0<m<d$ there should be a number $p_0=p_0(k)$ that does not depend on $d$ and $m$, such that evenly repeated bases are optimal for $p<p_0$ and not for $p>p_0$, and $p_0(k)$ should tend to~$2$ as $k\to\infty$. Glazyrin and Park remarked that it would be interesting to have an elementary argument for the last statement even for $d=2$. In the plane such an argument is known since December~10, 2026, see below. Theorem~\ref{thm:main} gives one for all~$d$.
+Park~\cite[Conjecture~III.1]{Park}, and then Glazyrin and Park~\cite[Conjecture~5.1]{GP}, predicted more. For $0<m<d$ there should be a number $p_0=p_0(k)$ that does not depend on $d$ and $m$, such that evenly repeated bases are optimal for $p<p_0$ and not for $p>p_0$, and $p_0(k)$ should tend to~$2$ as $k\to\infty$. Glazyrin and Park remarked that it would be interesting to have an elementary argument for the last statement even for $d=2$. In the plane such an argument is known since December~10, 2026, see below. Theorem~\ref{thm:main} gives one for all~$d$. The note~\cite{VV} also shows $2-p_0\ge(\frac1{2\log2}-o(1))\frac1k$, so that the gap to~$2$ has order~$\frac1k$.
 
 \begin{corollary}\label{cor:transition}
 Let $N=kd+m$ with $k\ge1$ and $0<m<d$. Over $\R$ and over $\C$ there is a number $p_0=p_0(d,k,m)$ with
@@ -75,8 +75,8 @@ We have $\abs{\ip{x_i}{x_j}}\le1$. So $E_p(x_1,\dots,x_N)$ does not increase if 
 
 So $p_0(d,k,m)\to2$ as $k\to\infty$, uniformly in $d$ and $m$. We do not determine $p_0$, and we do not show that it is independent of $d$ and~$m$, or that it is the same over $\R$ and~$\C$.
 
-\subsection*{What was known}
-If $d$ divides $N$, then the theorem holds for all $0<p<2$. This is due to Ehler and Okoudjou~\cite{EO} for real vectors. It follows from the case $p=2$, because $s^p\ge s^2$ for $0\le s\le1$. The difficulty is in the other $N$. The following cases of~\eqref{eq:main} with $0<m<d$ were known.
+\subsection*{Other known cases}
+If $d$ divides $N$, then the theorem holds for all $0<p<2$. This is due to Ehler and Okoudjou~\cite{EO} for real vectors. It follows from the case $p=2$, because $s^p\ge s^2$ for $0\le s\le1$. The difficulty is in the other $N$. The following cases of~\eqref{eq:main} with $0<m<d$ are also in the literature.
 \begin{itemize}
 \item \emph{Small $p$.} For all $d$ and $N\ge d$, evenly repeated bases are the only minimizers in $\R^d$ if $p$ is small enough, depending on $d$ and~$N$. This can be deduced from two papers of Lim and McCann~\cite{LM1,LM}, as explained in~\cite{mxym}. There the GitHub user mxym also proves it with an explicit bound, namely for $p\le\frac1{4d^2(M+1)^2}$, where $M=(d-m)\binom k2+m\binom{k+1}2$ is the number of pairs of equal vectors in an evenly repeated basis. The proof uses Tur\'an's theorem.
 \item \emph{$k=1$.} For $d<N<2d$ and $p=1$ the theorem is due to Glazyrin and Park~\cite{GP}, who also prove it for $p\le2\log\frac{2m+1}{2m}/\log\frac{m+1}m$. See also Park~\cite{Park}. These ranges are larger than ours, which is $p\le1$ for $k=1$. For $N=d+1$ Xu and Xu~\cite{XX} found all minimizers for all $0<p<2$, as conjectured by Chen, Gonzales, Goodman, Kang and Okoudjou~\cite{CGGKO}. There $p_0=\log3/\log2=1.58\dots$.
@@ -87,7 +87,7 @@ The range in Theorem~\ref{thm:main} contains $p=1$, it depends only on~$k$, and 
 
 Fejes T\'oth considered another problem. He conjectured that the sum of the angles between $N$ lines in $\R^3$ is largest if the lines are distributed evenly among three orthogonal ones. The same is conjectured in $\R^d$. Since $\arccos t\ge\frac\pi2(1-t)$ for $0\le t\le1$, this would imply~\eqref{eq:main} for real vectors and $p\le1$, as noted in~\cite{GP}. It is a stronger statement, and we do not prove anything about it.
 
-Our proof has two steps. The first one is an inequality for the numbers $t_i=\sum_j\abs{\ip{x_i}{x_j}}^2$, namely $\sum_i1/t_i\le d$. It is contained in the proof of a lemma of Glazyrin and Park~\cite[Lemma~2.2 in the arXiv version]{GP}, whose method goes back to Bukh and Cox~\cite{BC}. The second step estimates the contribution of a single vector $x_i$ to the energy in terms of~$t_i$. For $k=1$ and $p=1$ this is also in~\cite[proof of Theorem~3.1]{GP}. For $k\ge2$ it is new. It uses that no inner product exceeds~$1$, and this is where the integers $k$ and $k+1$ come in.
+Our proof has two steps. The first one is an inequality for the numbers $t_i=\sum_j\abs{\ip{x_i}{x_j}}^2$, namely $\sum_i1/t_i\le d$. It is contained in the proof of a lemma of Glazyrin and Park~\cite[Lemma~2.2 in the arXiv version]{GP}, whose method goes back to Bukh and Cox~\cite{BC}. The second step estimates the contribution of a single vector $x_i$ to the energy in terms of~$t_i$. For $k=1$ and $p=1$ this is also in~\cite[proof of Theorem~3.1]{GP}. For $k\ge2$ it is due to~\cite{VV}. It uses that no inner product exceeds~$1$, and this is where the integers $k$ and $k+1$ come in.
 
 \section{Proof of the theorem}
 
@@ -163,9 +163,9 @@ such vectors have the energy $m(k+1)^2+(d-m)k^2$.
 \section{Remarks}\label{sec:remarks}
 
 \subsection*{Matrices}
-The bound also holds for matrices that are not Gram matrices. For $k=1$ this is due to Glazyrin and Park~\cite{GP}, who do not need the condition $\abs{A_{ij}}\le1$.
+The bound also holds for matrices that are not Gram matrices~\cite{VV}. For $k=1$ this is due to Glazyrin and Park~\cite{GP}, who do not need the condition $\abs{A_{ij}}\le1$.
 
-\begin{theorem}\label{thm:matrix}
+\begin{theorem}[\cite{VV}]\label{thm:matrix}
 Let $N$, $d$, $k$, $m$ and $p$ be as in Theorem~\ref{thm:main}, and let $A$ be a real or complex $N\times N$ matrix of rank at most $d$ with $A_{ii}=1$ and $\abs{A_{ij}}\le1$ for all $i,j$. Then
 \[
  \sum_{i,j=1}^N\abs{A_{ij}}^p\ge m(k+1)^2+(d-m)k^2 .
@@ -220,6 +220,7 @@ AI systems (OpenAI Codex and Anthropic Claude) found the proofs, wrote the Lean 
 \bibitem{Mik} mikkolaaks0, \emph{arxiv-2212.04444.R1.H2}, Lean proof of 10 December 2026 in the GitHub repository \emph{lefttosolve2/open-math-agents}, \href{https://github.com/lefttosolve2/open-math-agents/pull/247596}{pull request 247596}, theorem \texttt{transition\_bounds}.
 \bibitem{mxym} mxym, \emph{Balanced repetitions minimize a shifted contact energy}, note of 18 November 2026 in the GitHub repository \emph{mxym/math}, \href{https://github.com/mxym/math/blob/a883a03d70/research/shifted-small-power-simplex-etf/PROOF.md}{research/shifted-small-power-simplex-etf}.
 \bibitem{Park} J. Park, Frame potentials and orthogonal vectors, \href{https://arxiv.org/abs/1902.09443}{arXiv:1902.09443} (2019).
+\bibitem{VV} A. V\'azquez Velasco, \emph{Balanced repetitions minimize frame energies}, note r045 of 12 December 2026 in the GitHub repository \emph{aadrianvv/kiwi-math-slopdrop}, \href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/a0afc4cb6/results/analysis-probability-and-optimization/r045-balanced-repetitions-and-frame-energies/PROOF.md}{commit a0afc4cb6}, \href{https://doi.org/10.5281/zenodo.25137866}{doi:10.5281/zenodo.25137866}.
 \bibitem{XX} Z. Xu and Z. Xu, The minimizers of the $p$-frame potential, \emph{Appl. Comput. Harmon. Anal.} 52 (2021), 366--379, \href{https://arxiv.org/abs/1907.10861}{arXiv:1907.10861}.
 \end{thebibliography}
 \end{document}
