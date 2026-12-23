@@ -2,7 +2,7 @@
 
 Shrish Premkrishna · December 22, 2026
 
-[Paper (PDF, 5 pages)](paper/energy.pdf) · [LaTeX source](paper/energy.tex) · [Lean proof](lean/README.md)
+[Paper (PDF, 6 pages)](paper/energy.pdf) · [LaTeX source](paper/energy.tex) · [Lean proof](lean/README.md)
 
 How should one place N unit vectors in d dimensions so that the sum of |⟨xᵢ, xⱼ⟩|^p over all i, j is as small as possible?
 
@@ -11,7 +11,7 @@ It is attained only by an orthonormal basis, repeated as evenly as possible: m o
 
 In particular this holds for p = 1 and all N ≥ d, which was [asked on MathOverflow](https://mathoverflow.net/q/272692) in 2017. The proof is elementary and takes one page.
 
-**This theorem is not new.** It was first posted by Adrián Vázquez Velasco on December 12, 2026 ([note r045](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/a0afc4cb6/results/analysis-probability-and-optimization/r045-balanced-repetitions-and-frame-energies/PROOF.md)), in the same range of p, with the same cases of equality, also for matrices, and with essentially the same proof. The note also bounds the end of the range from both sides, and treats regular simplices and equiangular tight frames. We found it only after the first versions of this paper were public. What this repository adds is a formal proof in Lean.
+**This theorem is not new.** It was first posted by Adrián Vázquez Velasco on December 12, 2026 ([note r045](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/a0afc4cb6/results/analysis-probability-and-optimization/r045-balanced-repetitions-and-frame-energies/PROOF.md)), in the same range of p, with the same cases of equality, also for matrices, and with essentially the same proof. The note also bounds the end of the range from both sides, and treats regular simplices and equiangular tight frames. Lluis Eriksson posted another proof, with the cases of equality, on December 20, 2026 ([working paper](https://airr.science/papers/ARR-2026-7QCCAGWWGY8PFT5E/versions/v1/)). For p = 1 it also has a stability estimate, and the bound for all matrices of rank at most d with ones on the diagonal, without a condition on the size of the entries. We found both only after the first versions of this paper were public. What this repository adds is a formal proof in Lean.
 
 **Other known cases.** For all N ≥ d the statement was known if p is sufficiently small, depending on N and d: by a deduction from work of Lim and McCann ([arXiv:2007.08698](https://arxiv.org/abs/2007.08698), [arXiv:2007.13052](https://arxiv.org/abs/2007.13052)), and with an explicit bound by [mxym](https://github.com/mxym/math/blob/a883a03d70/research/shifted-small-power-simplex-etf/PROOF.md) (November 18, 2026, real vectors). Also known were: the case that d divides N, for p < 2 (Ehler and Okoudjou, [arXiv:1101.0140](https://arxiv.org/abs/1101.0140));
 for N < 2d the case p = 1, and bounds for some larger p (Glazyrin and Park, [arXiv:1901.06096](https://arxiv.org/abs/1901.06096); Park, [arXiv:1902.09443](https://arxiv.org/abs/1902.09443)); and the case N = d + 1 completely (Xu and Xu, [arXiv:1907.10861](https://arxiv.org/abs/1907.10861)).

@@ -44,7 +44,7 @@ Let $x_1,\dots,x_N$ be unit vectors in $\R^d$ or $\C^d$. For $p>0$ their \emph{$
 It measures how far the vectors are from being pairwise orthogonal. The $N$ terms with $i=j$ are $1$, and they are often left out. If $N\le d$, then the minimum is $N$, for orthonormal vectors. If $N>d$, then the vectors cannot all be orthogonal. One possibility is to take an orthonormal basis and to use its vectors several times. Another one is to spread the vectors evenly in space. For $p=2$ and $N\ge d$ the minimum is $N^2/d$, and it is attained by all unit-norm tight frames, by a theorem of Benedetto and Fickus~\cite{BF}.
 If $N$ is not a multiple of $d$, then repeated bases are not among them.
 
-For smaller $p$ it is an advantage if many inner products are zero, even if some others are~$1$. For $p=1$ it was asked on MathOverflow~\cite{MO} in 2017 whether a repeated orthonormal basis is always optimal. Glazyrin and Park~\cite{GP} discuss this as a conjecture, with reference to that question. It is true, by the following theorem. The theorem is due to V\'azquez Velasco~\cite{VV}, who posted it on December~12, 2026, with the cases of equality and also for matrices. The proof below is essentially the same. We found that note only after the first versions of this paper were public. What we add is a formal proof.
+For smaller $p$ it is an advantage if many inner products are zero, even if some others are~$1$. For $p=1$ it was asked on MathOverflow~\cite{MO} in 2017 whether a repeated orthonormal basis is always optimal. Glazyrin and Park~\cite{GP} discuss this as a conjecture, with reference to that question. It is true, by the following theorem. The theorem is due to V\'azquez Velasco~\cite{VV}, who posted it on December~12, 2026, with the cases of equality and also for matrices. The proof below is essentially the same. Another proof, with the cases of equality, was posted by Eriksson~\cite{Eriksson} on December~20, 2026, with a stability estimate for $p=1$. We found both only after the first versions of this paper were public. What we add is a formal proof.
 
 \begin{theorem}[V\'azquez Velasco~\cite{VV}]\label{thm:main}
 Let $N=kd+m$ with integers $k\ge1$ and $0\le m<d$, and let $0<p\le\frac{2k}{k+1}$. For all unit vectors $x_1,\dots,x_N$ in $\R^d$ or $\C^d$ we have
@@ -163,7 +163,7 @@ such vectors have the energy $m(k+1)^2+(d-m)k^2$.
 \section{Remarks}\label{sec:remarks}
 
 \subsection*{Matrices}
-The bound also holds for matrices that are not Gram matrices~\cite{VV}. For $k=1$ this is due to Glazyrin and Park~\cite{GP}, who do not need the condition $\abs{A_{ij}}\le1$.
+The bound also holds for matrices that are not Gram matrices~\cite{VV}. For $k=1$ this is due to Glazyrin and Park~\cite{GP}, who do not need the condition $\abs{A_{ij}}\le1$. For $p=1$ and all $k$ Eriksson~\cite{Eriksson} proved it without this condition.
 
 \begin{theorem}[\cite{VV}]\label{thm:matrix}
 Let $N$, $d$, $k$, $m$ and $p$ be as in Theorem~\ref{thm:main}, and let $A$ be a real or complex $N\times N$ matrix of rank at most $d$ with $A_{ii}=1$ and $\abs{A_{ij}}\le1$ for all $i,j$. Then
@@ -211,6 +211,7 @@ AI systems (OpenAI Codex and Anthropic Claude) found the proofs, wrote the Lean 
 \bibitem{CGGKO} X. Chen, V. Gonzales, E. Goodman, S. Kang and K. A. Okoudjou, Universal optimal configurations for the $p$-frame potentials, \emph{Adv. Comput. Math.} 46 (2020), Paper No. 4, \href{https://arxiv.org/abs/1902.03505}{arXiv:1902.03505}.
 \bibitem{EO} M. Ehler and K. A. Okoudjou, Minimization of the probabilistic $p$-frame potential, \emph{J. Statist. Plann. Inference} 142 (2012), 645--659, \href{https://arxiv.org/abs/1101.0140}{arXiv:1101.0140}.
 \bibitem{FT} L. Fejes T\'oth, \"Uber eine Punktverteilung auf der Kugel, \emph{Acta Math. Acad. Sci. Hungar.} 10 (1959), 13--19.
+\bibitem{Eriksson} L. Eriksson, \emph{Repeated bases and the first transition in frame energy}, AIRR working paper ARR-2026-7QCCAGWWGY8PFT5E, version~1, 20 December 2026, \url{https://airr.science/papers/ARR-2026-7QCCAGWWGY8PFT5E/versions/v1/}.
 \bibitem{GP} A. Glazyrin and J. Park, Repeated minimizers of $p$-frame energies, \emph{SIAM J. Discrete Math.} 34 (2020), 2411--2423, \href{https://arxiv.org/abs/1901.06096}{arXiv:1901.06096}.
 \bibitem{LM1} T. Lim and R. J. McCann, On Fejes T\'oth's conjectured maximizer for the sum of angles between lines, \emph{Appl. Math. Optim.} 84 (2021), 3217--3227, \href{https://arxiv.org/abs/2007.08698}{arXiv:2007.08698}.
 \bibitem{LM} T. Lim and R. J. McCann, Maximizing expected powers of the angle between pairs of points in projective space, \href{https://arxiv.org/abs/2007.13052}{arXiv:2007.13052} (2020).
